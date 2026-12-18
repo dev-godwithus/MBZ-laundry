@@ -1,0 +1,15 @@
+import { ArrowUpRight, CalendarDays, Check, HeartHandshake, Leaf, PackageCheck, Sparkles, Truck } from 'lucide-react';
+import { images } from '../data';
+import { Reveal, SectionLabel } from './ui';
+
+export default function Experience({ onBook }: { onBook: () => void }) {
+  const steps = [
+    { number: '01', icon: CalendarDays, title: 'You book. We’re on it.', description: 'Choose your service and a time that suits you. A few taps, and your laundry day is sorted.' },
+    { number: '02', icon: Truck, title: 'We pick up & pamper.', description: 'We collect your clothes and give every fabric the expert attention it deserves.' },
+    { number: '03', icon: PackageCheck, title: 'Freshness, delivered.', description: 'Clean, pressed, and beautifully packed. Back at your door, ready to wear.' },
+  ];
+  return <>
+    <section className="process-section" id="how-it-works"><div className="container"><div className="process-panel"><Reveal className="section-heading centered"><SectionLabel>LESS EFFORT. MORE LIVING.</SectionLabel><h2>Laundry day, made easy.</h2><p>Three simple steps. One less thing on your list.</p></Reveal><div className="steps-grid">{steps.map((step, i) => <Reveal key={step.number} delay={i * 100}><div className="step"><div className="step-top"><span className="step-number">{step.number}</span><span className="step-icon"><step.icon size={30} strokeWidth={1.6} /></span></div><h3>{step.title}</h3><p>{step.description}</p></div></Reveal>)}</div><button className="button button-primary" onClick={onBook}>Let’s make laundry easy <ArrowUpRight size={18} /></button></div></div></section>
+    <section className="section benefits-section"><div className="container benefits-grid"><Reveal className="benefits-visual"><img src={images.care} alt="Freshly cleaned white towels, carefully folded into a laundry basket" loading="lazy" /><div className="care-badge"><Sparkles size={26} /><div><strong>It’s not just laundry.</strong><span>It’s a little care, delivered.</span></div></div><span className="benefits-photo-label"><span className="status-dot" />THE LITTLE DETAILS MATTER</span></Reveal><Reveal className="benefits-copy"><SectionLabel>THE MBZ DIFFERENCE</SectionLabel><h2>We care for your clothes.<br /><span>And your peace of mind.</span></h2><p>We know it’s more than a pile of laundry. It’s your favourite shirt, your big-day outfit, the comfort of fresh sheets. That’s why we treat every item like it’s our own.</p><div className="benefits-list"><div><span><HeartHandshake size={22} /></span><div><h3>Thoughtful, fabric-first care</h3><p>Every item is checked, sorted, and cleaned the right way.</p></div><Check size={18} /></div><div><span><Leaf size={22} /></span><div><h3>Freshness you can feel</h3><p>Gentle cleaning. Beautiful finishes. No shortcuts.</p></div><Check size={18} /></div><div><span><Truck size={22} /></span><div><h3>Your time, given back</h3><p>Convenient pickup and delivery that fits into your life.</p></div><Check size={18} /></div></div><button className="arrow-link" onClick={onBook}>Experience the MBZ difference <ArrowUpRight size={18} /></button></Reveal></div></section>
+  </>;
+}
