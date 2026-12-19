@@ -1,15 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { ArrowUpRight, Star } from 'lucide-react';
 
-const logoSrc = new URL('../assets/el-laundromat-logo.png', import.meta.url).href;
-
 export function Logo({ light = false }: { light?: boolean }) {
-  return <a href="#home" className={`brand ${light ? 'brand-light' : ''}`} aria-label="El Laundromat & Cafè home">
-    <img src={logoSrc} alt="" style={{ width: 'clamp(52px, 7vw, 72px)', height: 'clamp(52px, 7vw, 72px)', objectFit: 'contain', filter: light ? 'brightness(0) invert(1)' : undefined }} />
-    <span style={{ display: 'flex', flexDirection: 'column', color: light ? '#fff' : '#14233d', fontFamily: 'Manrope, sans-serif', fontSize: 'clamp(12px, 1.3vw, 16px)', fontWeight: 750, lineHeight: 1.1, letterSpacing: '-.4px', whiteSpace: 'nowrap' }}>
-      El Laundromat
-      <span style={{ fontSize: '0.85em' }}>&amp; Cafè</span>
-    </span>
+  return <a href="#home" className={`brand ${light ? 'brand-light' : ''}`} aria-label="MBZ Laundry home">
+    <span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M8 28V13l12 11 12-11v15" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/><path d="M8 8h6M26 8h6" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/><path d="M20 7v8" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/><circle cx="20" cy="31" r="2" fill="currentColor"/></svg></span>
+    <span className="brand-type">MBZ<span>LAUNDRY & DRY CLEANING</span></span>
   </a>;
 }
 
